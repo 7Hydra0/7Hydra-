@@ -1,150 +1,132 @@
 (function () {
-  'use strict';
+  "use strict";
 
-  const root        = document.documentElement;
-  const progress    = document.getElementById('progress');
-  const backToTop   = document.querySelector('.back-to-top');
-  const toast       = document.querySelector('.toast');
-  const tocLinks    = document.querySelectorAll('.toc-list a');
-  const headings    = document.querySelectorAll('main.document h2[id]');
+  const root = document.documentElement;
+  const progress = document.getElementById("progress");
+  const backToTop = document.querySelector(".back-to-top");
+  const toast = document.querySelector(".toast");
+  const music = document.getElementById("bg-music");
+  const musicButton = document.getElementById("btn-music");
+  const tocLinks = [...document.querySelectorAll(".toc a")];
+  const sections = [...document.querySelectorAll(".document h2[id], .conselheiros[id]")];
+  const revealItems = [...document.querySelectorAll("[data-reveal]")];
+  const hero = document.querySelector(".hero");
+  const heroSeal = document.querySelector(".hero-seal img");
+  let scale = 1;
+  let toastTimer;
 
-  /* ----------------------------------------------------- 1. TELA DE ENTRADA E MÚSICA */
-  const music = document.getElementById('bg-music');
-  const telaEntrada = document.getElementById('tela-entrada');
-  const btnEntrar = document.getElementById('btn-entrar');
-  const btnMusic = document.getElementById('btn-music');
-  
-  if (btnMusic && music) {
-    const iconPlay = btnMusic.querySelector('.icon-music-play');
-    const iconPause = btnMusic.querySelector('.icon-music-pause');
-
-    function updateMusicUI(isPlaying) {
-      if (isPlaying) {
-        iconPlay.style.display = 'none';
-        iconPause.style.display = 'block';
-        btnMusic.classList.add('is-playing');
-      } else {
-        iconPlay.style.display = 'block';
-        iconPause.style.display = 'none';
-        btnMusic.classList.remove('is-playing');
-      }
-    }
-
-    music.volume = 1.0; // Volume máximo
-
-    // O evento de clique no botão "Entrar" quebra o bloqueio do navegador
-    btnEntrar.addEventListener('click', () => {
-      // Esconde a tela de entrada
-      telaEntrada.classList.add('hidden');
-      
-      // Toca a música
-      music.play().then(() => {
-        updateMusicUI(true);
-      }).catch(err => {
-        console.log("Erro ao tocar áudio:", err);
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
       });
-    });
+    }, { threshold: .14, rootMargin: "0px 0px -8% 0px" });
+    revealItems.forEach(item => revealObserver.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add("is-visible"));
+  }
 
-    // Controle manual do botão Play/Pause na barra
-    btnMusic.addEventListener('click', (e) => {
-      e.stopPropagation(); 
-      if (music.paused) {
-        music.play();
-        updateMusicUI(true);
-        showToast('Música ativada');
-      } else {
-        music.pause();
-        updateMusicUI(false);
-        showToast('Música pausada');
-      }
+  if (hero && heroSeal && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    hero.addEventListener("pointermove", event => {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      heroSeal.style.setProperty("--seal-x", (x * 12).toFixed(2) + "px");
+      heroSeal.style.setProperty("--seal-y", (y * 10).toFixed(2) + "px");
+    });
+    hero.addEventListener("pointerleave", () => {
+      heroSeal.style.setProperty("--seal-x", "0px");
+      heroSeal.style.setProperty("--seal-y", "0px");
     });
   }
 
-  /* ----------------------------------------------------- 2. TEMA */
+  try {
+    const savedScale = Number(localStorage.getItem("carta:font-scale"));
+    if (savedScale) scale = savedScale;
+  } catch (_) {}
+  root.style.setProperty("--font-scale", scale);
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("visible"), 2200);
+  }
+
   function setTheme(theme) {
     root.dataset.theme = theme;
-    try { localStorage.setItem('carta:theme', theme); } catch (_) {}
-  }
-  function toggleTheme() { setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'); }
-
-  /* ----------------------------------------------------- 3. FONTE */
-  let scale = parseFloat(getComputedStyle(root).getPropertyValue('--font-scale')) || 1;
-  function setScale(v) {
-    scale = Math.round(Math.max(0.8, Math.min(1.4, v)) * 100) / 100;
-    root.style.setProperty('--font-scale', scale);
-    try { localStorage.setItem('carta:font-scale', scale); } catch (_) {}
+    try { localStorage.setItem("carta:theme", theme); } catch (_) {}
   }
 
-  /* ----------------------------------------------------- 4. TOAST */
-  let toastTimer;
-  function showToast(msg, ms = 2200) {
-    toast.textContent = msg;
-    toast.classList.add('visible');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('visible'), ms);
+  function setScale(value) {
+    scale = Math.round(Math.max(.8, Math.min(1.35, value)) * 100) / 100;
+    root.style.setProperty("--font-scale", scale);
+    try { localStorage.setItem("carta:font-scale", scale); } catch (_) {}
   }
 
-  /* ----------------------------------------------------- 5. SCROLL E PROGRESSO */
-  const linkMap = new Map();
-  tocLinks.forEach(a => {
-    const id = a.getAttribute('href').slice(1);
-    if (id) linkMap.set(id, a);
-  });
+  function updateScrollState() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = max > 0 ? (window.scrollY / max * 100) + "%" : "0%";
+    backToTop.classList.toggle("visible", window.scrollY > 500);
 
-  let ticking = false;
-  function updateProgress() {
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - doc.clientHeight;
-    progress.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0) + '%';
-  }
-  function updateActiveSection() {
-    if (!headings.length) return;
-    const offset = window.innerHeight * 0.3;
-    let currentId = headings[0].id;
-    headings.forEach(h => { if (h.getBoundingClientRect().top <= offset) currentId = h.id; });
-    linkMap.forEach((a, id) => { a.classList.toggle('active', id === currentId); });
-  }
-  function updateBackToTop() {
-    backToTop.classList.toggle('visible', window.scrollY > 400);
-  }
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      updateProgress(); updateActiveSection(); updateBackToTop(); ticking = false;
+    let current = sections[0];
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <= window.innerHeight * .35) current = section;
+    });
+    tocLinks.forEach(link => {
+      link.classList.toggle("active", current && link.getAttribute("href") === "#" + current.id);
     });
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
 
-  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-  /* ----------------------------------------------------- 6. BOTÕES E TECLADO */
-  document.querySelectorAll('.tool-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      switch (btn.dataset.action) {
-        case 'theme': toggleTheme(); break;
-        case 'font-up': setScale(scale + 0.1); break;
-        case 'font-down': setScale(scale - 0.1); break;
-        case 'print': window.print(); break;
+  document.querySelectorAll(".tool-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      switch (button.dataset.action) {
+        case "theme":
+          setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+          showToast(root.dataset.theme === "dark" ? "Tema escuro" : "Tema claro");
+          break;
+        case "font-up":
+          setScale(scale + .1);
+          showToast("Texto ampliado");
+          break;
+        case "font-down":
+          setScale(scale - .1);
+          showToast("Texto reduzido");
+          break;
+        case "print":
+          window.print();
+          break;
       }
     });
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || e.target.isContentEditable) return;
-    switch (e.key) {
-      case 't': case 'T': toggleTheme(); e.preventDefault(); break;
-      case '+': case '=': setScale(scale + 0.1); e.preventDefault(); break;
-      case '-': case '_': setScale(scale - 0.1); e.preventDefault(); break;
-      case 'p': case 'P': window.print(); e.preventDefault(); break;
-      case 'Escape': setScale(1); break;
+  musicButton.addEventListener("click", () => {
+    if (music.paused) {
+      music.play().then(() => {
+        musicButton.textContent = "Ⅱ";
+        showToast("Música ativada");
+      }).catch(() => showToast("Não foi possível reproduzir o áudio"));
+    } else {
+      music.pause();
+      musicButton.textContent = "♪";
+      showToast("Música pausada");
     }
   });
 
-  /* ----------------------------------------------------- 7. ESTADO INICIAL */
-  if (!root.dataset.theme) root.dataset.theme = 'dark';
-  onScroll();
+  backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  window.addEventListener("scroll", updateScrollState, { passive: true });
+  window.addEventListener("resize", updateScrollState);
+
+  document.addEventListener("keydown", event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (["INPUT", "TEXTAREA"].includes(event.target.tagName) || event.target.isContentEditable) return;
+    if (event.key.toLowerCase() === "t") setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    if (event.key === "+" || event.key === "=") setScale(scale + .1);
+    if (event.key === "-") setScale(scale - .1);
+    if (event.key.toLowerCase() === "p") window.print();
+  });
+
+  updateScrollState();
 })();
