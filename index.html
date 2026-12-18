@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#081723">
-  <title>Carta Institucional — Conselho Master</title>
+  <meta name="description" content="Portal institucional do Conselho Master.">
+  <title>Conselho Master | Portal Institucional</title>
   <script>document.documentElement.classList.add("js");</script>
   <script>
     try {
@@ -16,153 +16,180 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <video id="video-fundo" autoplay loop muted playsinline aria-hidden="true">
-    <source src="fundo.mp4" type="video/mp4">
-  </video>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <video id="video-fundo" autoplay loop muted playsinline aria-hidden="true"><source src="fundo.mp4" type="video/mp4"></video>
   <audio id="bg-music" src="musica.mp3" loop></audio>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Conselho Master — início">
+    <a class="brand" href="#inicio">
       <img src="logo.png" alt="">
-      <span><strong>Conselho Master</strong><small>Carta institucional</small></span>
+      <span><strong>Conselho Master</strong><small>Administração · Orientação · Continuidade</small></span>
     </a>
-    <nav aria-label="Navegação principal">
-      <a href="#composicao">Composição</a>
-      <a href="#diretrizes">Diretrizes</a>
-      <a href="#conselheiros">Conselheiros</a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#institucional">Institucional</a>
+      <a href="#governanca">Governança</a>
+      <a href="#carta">Carta</a>
+      <a href="#contato">Contato</a>
     </nav>
     <div class="toolbar" role="toolbar" aria-label="Ferramentas">
       <button class="tool-btn" data-action="font-down" title="Diminuir texto" aria-label="Diminuir texto">A−</button>
       <button class="tool-btn" data-action="font-up" title="Aumentar texto" aria-label="Aumentar texto">A+</button>
       <button class="tool-btn" data-action="theme" title="Alternar tema" aria-label="Alternar tema">◐</button>
-      <button class="tool-btn" id="btn-music" data-action="music" title="Tocar ou pausar música" aria-label="Tocar ou pausar música">♪</button>
-      <button class="tool-btn" data-action="print" title="Imprimir" aria-label="Imprimir">▣</button>
+      <button class="tool-btn" id="btn-music" data-action="music" title="Música" aria-label="Tocar ou pausar música">♪</button>
+      <button class="tool-btn menu-toggle" aria-expanded="false" aria-controls="mobile-nav" title="Menu" aria-label="Abrir menu">☰</button>
     </div>
   </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu móvel">
+    <a href="#institucional">Institucional</a><a href="#governanca">Governança</a><a href="#estrutura">Estrutura</a><a href="#servicos">Serviços</a><a href="#carta">Carta</a><a href="#contato">Contato</a>
+  </nav>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-copy" data-reveal>
-        <p class="eyebrow">Documento institucional</p>
-        <h1>Carta Institucional do Conselho Master</h1>
-        <p class="lead">Instituição, orientação e preservação da organização — composição, diretrizes e normas de funcionamento.</p>
-        <a class="cta" href="#composicao">Ler a carta <span aria-hidden="true">↓</span></a>
+  <main id="conteudo">
+    <section class="hero" id="inicio" data-reveal>
+      <div class="hero-copy">
+        <p class="eyebrow">Portal institucional</p>
+        <h1>Conselho <em>Master</em></h1>
+        <p class="lead">Administração, orientação e preservação institucional.</p>
+        <div class="hero-actions">
+          <a class="primary-action" href="#institucional">Conheça o Conselho</a>
+          <a class="text-action" href="#servicos">Conheça os serviços <span>↗</span></a>
+        </div>
       </div>
-      <div class="hero-seal" aria-hidden="true" data-reveal><img src="logo.png" alt=""></div>
+      <div class="hero-aside" aria-hidden="true">
+        <p>Estrutura · Governança · Serviços</p>
+        <div class="hero-seal"><img src="logo.png" alt=""></div>
+        <span>01 / 08</span>
+      </div>
     </section>
 
-    <div class="page-grid">
-      <aside class="toc" aria-label="Sumário da carta">
-        <p class="toc-title">Nesta carta</p>
-        <ol>
-          <li><a href="#composicao">Composição</a></li>
-          <li><a href="#diretrizes">Diretrizes</a></li>
-          <li><a href="#deliberacoes">Deliberações</a></li>
-          <li><a href="#responsabilidade">Responsabilidade</a></li>
-          <li><a href="#conduta">Conduta</a></li>
-          <li><a href="#competencias">Competências</a></li>
-          <li><a href="#disposicao">Disposição final</a></li>
-          <li><a href="#conselheiros">Conselheiros</a></li>
-        </ol>
-      </aside>
-
-      <article class="document">
-        <div class="summary" data-reveal>
-          <span>Resumo</span>
-          Fica instituído o Conselho Master como órgão responsável pela administração, orientação e preservação da organização.
+    <section class="section institutional" id="institucional" data-reveal>
+      <p class="section-index">01 — Institucional</p>
+      <div class="section-heading">
+        <h2>Uma estrutura orientada por <em>princípios.</em></h2>
+        <div>
+          <p>O Conselho Master reúne sua carta institucional, composição, diretrizes e canais de atendimento em um único portal.</p>
+          <p>Conheça a organização e consulte as bases que orientam suas decisões.</p>
         </div>
+      </div>
+      <div class="principle-grid">
+        <article><span>01</span><h3>Integridade</h3><p>Responsabilidade, transparência e respeito nas relações.</p></article>
+        <article><span>02</span><h3>Continuidade</h3><p>Preservação da memória, dos registros e das decisões.</p></article>
+        <article><span>03</span><h3>Organização</h3><p>Processos claros, papéis definidos e comunicação objetiva.</p></article>
+      </div>
+    </section>
 
-        <section data-reveal>
-          <h2 id="composicao"><span>I</span> Composição</h2>
-          <p>O Conselho será formado por duas cadeiras permanentes e demais cadeiras ordinárias.</p>
-          <p>As cadeiras permanentes representam a autoridade superior e a continuidade institucional.</p>
-          <p>Os demais conselheiros serão admitidos mediante aprovação.</p>
-        </section>
+    <section class="section governance" id="governanca" data-reveal>
+      <p class="section-index">02 — Governança</p>
+      <div class="governance-grid">
+        <div>
+          <h2>Regras claras.<br><em>Decisões registradas.</em></h2>
+          <p>A governança organiza a composição, as competências, as deliberações e as responsabilidades dos integrantes.</p>
+          <a class="text-action" href="#carta">Consultar carta institucional <span>↗</span></a>
+        </div>
+        <div class="rule-list">
+          <article><strong>Composição</strong><p>Duas cadeiras permanentes e cadeiras ordinárias, conforme a carta.</p></article>
+          <article><strong>Deliberações</strong><p>Busca de consenso, votação quando necessário e registro das decisões.</p></article>
+          <article><strong>Responsabilidade</strong><p>Respeito mútuo, direito de manifestação e dever de cumprir acordos.</p></article>
+        </div>
+      </div>
+    </section>
 
-        <section data-reveal>
-          <h2 id="diretrizes"><span>II</span> Diretrizes</h2>
-          <ul class="principles">
-            <li>Preservar a unidade e os interesses coletivos.</li>
-            <li>Coordenar os diferentes núcleos e suas lideranças.</li>
-            <li>Estabelecer orientações e normas gerais.</li>
-            <li>Mediar conflitos e deliberar sobre questões relevantes.</li>
-            <li>Promover organização, responsabilidade e cooperação.</li>
+    <section class="section structure" id="estrutura" data-reveal>
+      <p class="section-index">03 — Estrutura</p>
+      <h2>Quem compõe o Conselho e <em>como decide.</em></h2>
+      <div class="structure-grid">
+        <article>
+          <h3>Duas cadeiras permanentes</h3>
+          <ul>
+            <li>Representam a autoridade superior e a continuidade institucional.</li>
+            <li>Têm poder individual de veto e podem emitir determinações extraordinárias.</li>
+            <li>Alterações estruturais permanentes exigem a concordância das duas.</li>
           </ul>
-        </section>
+        </article>
+        <article>
+          <h3>Cadeiras ordinárias</h3>
+          <ul>
+            <li>Conselheiros admitidos mediante aprovação.</li>
+            <li>Cada conselheiro tem direito a um voto, à manifestação e à defesa.</li>
+            <li>Todos devem respeitar os demais membros, independentemente de cargo ou posição.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="decision-grid">
+        <article><strong>Consenso</strong><p>As decisões buscam, primeiro, o consenso.</p></article>
+        <article><strong>Votação</strong><p>Na ausência de consenso, há votação.</p></article>
+        <article><strong>Veto</strong><p>As cadeiras permanentes possuem veto individual.</p></article>
+        <article><strong>Registro</strong><p>As decisões oficiais devem ser registradas.</p></article>
+      </div>
+    </section>
 
-        <section data-reveal>
-          <h2 id="deliberacoes"><span>III</span> Deliberações e Autoridade</h2>
-          <p>As decisões deverão buscar consenso; na ausência dele, haverá votação.</p>
-          <p>Cada conselheiro terá direito a um voto.</p>
-          <p>As duas cadeiras permanentes possuem poder individual de veto.</p>
-          <p>As cadeiras permanentes poderão emitir determinações extraordinárias.</p>
-          <p>Alterações estruturais permanentes exigirão concordância das duas cadeiras permanentes.</p>
-          <p>As decisões oficiais deverão ser registradas.</p>
-        </section>
+    <section class="section services" id="servicos" data-reveal>
+      <p class="section-index">04 — Serviços</p>
+      <h2>Atendimento e soluções <em>sob consulta.</em></h2>
+      <p class="section-lead">Categorias iniciais editáveis, apresentadas sem declaração de habilitação profissional.</p>
+      <div class="service-grid">
+        <article><span>01</span><h3>Organização administrativa</h3><p>Estruturação de rotinas, fluxos internos, responsabilidades e registros.</p><a href="#contato">Solicitar informações ↗</a></article>
+        <article><span>02</span><h3>Documentação institucional</h3><p>Organização e padronização de comunicados, atas e documentos internos.</p><a href="#contato">Solicitar informações ↗</a></article>
+        <article><span>03</span><h3>Consultoria organizacional</h3><p>Orientação geral sobre processos, governança e organização de equipes.</p><a href="#contato">Solicitar informações ↗</a></article>
+      </div>
+    </section>
 
-        <section data-reveal>
-          <h2 id="responsabilidade"><span>IV</span> Responsabilidade e Convivência</h2>
-          <p>Todo integrante deverá respeitar os demais membros, independentemente de cargo ou posição.</p>
-          <p>Empréstimos de dinheiro entre integrantes deverão ter condições e prazos de devolução acordados previamente.</p>
-          <p>Quem assumir uma dívida deverá cumprir o compromisso estabelecido.</p>
-          <p>O descumprimento de acordos financeiros deverá ser tratado com responsabilidade e diálogo.</p>
-          <p>É proibido utilizar o nome da Master para solicitar dinheiro, contrair dívidas ou assumir compromissos sem autorização.</p>
-          <p>Ninguém será obrigado a emprestar dinheiro ou assumir responsabilidades financeiras por outro integrante.</p>
-          <p>Fraudes, golpes, ameaças e má-fé serão considerados violações graves de conduta.</p>
-        </section>
+    <section class="section charter" id="carta" data-reveal>
+      <p class="section-index">05 — Documento institucional</p>
+      <h2>Carta <em>Institucional</em></h2>
+      <div class="charter-list">
+        <details open><summary><span>I</span><strong>Composição</strong><small>Estrutura e cadeiras</small></summary><p>O Conselho será formado por duas cadeiras permanentes e demais cadeiras ordinárias. Os conselheiros ordinários serão admitidos mediante aprovação.</p></details>
+        <details><summary><span>II</span><strong>Diretrizes</strong><small>Princípios e objetivos</small></summary><p>Preservar a unidade e os interesses coletivos; coordenar núcleos e lideranças; estabelecer orientações gerais; mediar conflitos e promover cooperação.</p></details>
+        <details><summary><span>III</span><strong>Deliberações</strong><small>Autoridade e decisões</small></summary><p>As decisões deverão buscar consenso; na ausência dele, haverá votação. As cadeiras permanentes possuem veto individual e determinacoes extraordinarias.</p></details>
+        <details><summary><span>IV</span><strong>Responsabilidade</strong><small>Convivência e conduta</small></summary><p>Os integrantes deverão respeitar uns aos outros. Fraudes, golpes, ameaças e má-fé serão considerados violações graves.</p></details>
+      </div>
+    </section>
 
-        <section data-reveal>
-          <h2 id="conduta"><span>V</span> Conduta</h2>
-          <p>Respeito mútuo e responsabilidade institucional são obrigatórios.</p>
-          <p>Divergências deverão ser tratadas de maneira apropriada.</p>
-          <p>É vedado o abuso de autoridade e a utilização do Conselho para interesses particulares.</p>
-          <p>Todo integrante terá direito de manifestação e defesa.</p>
-          <p>Infrações poderão resultar em advertência, afastamento ou desligamento, conforme sua gravidade.</p>
-        </section>
+    <section class="section council" id="conselheiros" data-reveal>
+      <p class="section-index">06 — Conselho</p>
+      <h2>Composição do <em>Conselho.</em></h2>
+      <div class="member-grid permanent-grid">
+        <article class="member-card permanent"><img src="foto-imp.gif" alt="Imp"><div><h3>Imp</h3><p>Autoridade Superior · Cadeira Vitalícia</p></div></article>
+        <article class="member-card permanent"><img src="foto-vupex.gif" alt="Vupex"><div><h3>Vupex</h3><p>Autoridade Superior · Cadeira Vitalícia</p></div></article>
+      </div>
+      <div class="member-grid">
+        <article class="member-card"><img src="foto-paiyk.jpg" alt="Painky"><div><h3>Painky 𓂀</h3><p>1X0 PRO CRIME</p></div></article>
+        <article class="member-card"><img src="foto-burges.jpg" alt="Burguês"><div><h3>Burguês .⚜</h3><p>i love you bb</p></div></article>
+        <article class="member-card"><div class="avatar">C3</div><div><h3>Conselheiro 3</h3><p>Conselheiro Ordinário</p></div></article>
+        <article class="member-card"><div class="avatar">C4</div><div><h3>Conselheiro 4</h3><p>Conselheiro Ordinário</p></div></article>
+      </div>
+    </section>
 
-        <section data-reveal>
-          <h2 id="competencias"><span>VI</span> Competências</h2>
-          <p>Compete ao Conselho estabelecer diretrizes, avaliar admissões, acompanhar lideranças, resolver conflitos, fiscalizar normas e orientar os rumos da organização.</p>
-        </section>
+    <section class="section faq" id="faq" data-reveal>
+      <p class="section-index">07 — Perguntas frequentes</p>
+      <h2>O que costumam <em>perguntar.</em></h2>
+      <div class="faq-list">
+        <details><summary>Quem compõe o Conselho?</summary><p>Duas cadeiras permanentes e demais cadeiras ordinárias. As permanentes representam autoridade superior e continuidade institucional.</p></details>
+        <details><summary>Como as decisões são tomadas?</summary><p>Busca-se o consenso; sem ele, há votação, com um voto por conselheiro. As decisões oficiais devem ser registradas.</p></details>
+        <details><summary>Como funciona a admissão?</summary><p>Os conselheiros ordinários são admitidos mediante aprovação do Conselho.</p></details>
+        <details><summary>Como funcionam acordos financeiros?</summary><p>Empréstimos entre integrantes devem ter condições e prazos acordados previamente. Compromissos assumidos devem ser cumpridos.</p></details>
+      </div>
+    </section>
 
-        <section data-reveal>
-          <h2 id="disposicao"><span>VII</span> Disposição Final</h2>
-          <p>O Conselho deverá atuar como instituição de estabilidade, organização e continuidade. Suas deliberações serão coletivas, respeitando a autoridade superior e o poder de veto das duas cadeiras permanentes.</p>
-        </section>
-
-        <section class="conselheiros" id="conselheiros" data-reveal>
-          <p class="eyebrow">Composição</p>
-          <h2>Cadeiras do Conselho</h2>
-          <h3>Cadeiras permanentes</h3>
-          <div class="permanent-grid">
-            <article class="member-card permanent" data-reveal>
-              <img src="foto-imp.gif" alt="Imp">
-              <div><h4>Imp</h4><p>Autoridade Superior · Cadeira Vitalícia</p></div>
-            </article>
-            <article class="member-card permanent" data-reveal>
-              <img src="foto-vupex.gif" alt="Vupex">
-              <div><h4>Vupex</h4><p>Autoridade Superior · Cadeira Vitalícia</p></div>
-            </article>
-          </div>
-          <h3>Conselheiros patrícios</h3>
-          <div class="member-grid">
-            <article class="member-card" data-reveal><img src="foto-paiyk.jpg" alt="Painky"><div><h4>Painky 𓂀</h4><p>1X0 PRO CRIME</p></div></article>
-            <article class="member-card" data-reveal><img src="foto-burges.jpg" alt="Burguês"><div><h4>Burguês .⚜</h4><p>i love you bb</p></div></article>
-            <article class="member-card" data-reveal><div class="avatar">C3</div><div><h4>Conselheiro 3</h4><p>Conselheiro Ordinário</p></div></article>
-            <article class="member-card" data-reveal><div class="avatar">C4</div><div><h4>Conselheiro 4</h4><p>Conselheiro Ordinário</p></div></article>
-            <article class="member-card" data-reveal><div class="avatar">C5</div><div><h4>Conselheiro 5</h4><p>Conselheiro Ordinário</p></div></article>
-            <article class="member-card" data-reveal><div class="avatar">C6</div><div><h4>Conselheiro 6</h4><p>Conselheiro Ordinário</p></div></article>
-            <article class="member-card" data-reveal><div class="avatar">C7</div><div><h4>Conselheiro 7</h4><p>Conselheiro Ordinário</p></div></article>
-            <article class="member-card" data-reveal><div class="avatar">C8</div><div><h4>Conselheiro 8</h4><p>Conselheiro Ordinário</p></div></article>
-          </div>
-        </section>
-
-        <footer class="motto">Conselho Master<br><span>Unidade · Autoridade · Responsabilidade · Continuidade</span></footer>
-      </article>
-    </div>
+    <section class="section contact" id="contato" data-reveal>
+      <p class="section-index">08 — Contato</p>
+      <div class="contact-grid">
+        <div><h2>Vamos conversar?</h2><p>Envie uma solicitação de informação ou orçamento.</p></div>
+        <form>
+          <label>Nome<input name="nome" autocomplete="name" required></label>
+          <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+          <label>Assunto<select name="assunto"><option>Informações institucionais</option><option>Organização administrativa</option><option>Documentação institucional</option><option>Consultoria organizacional</option></select></label>
+          <label>Mensagem<textarea name="mensagem" rows="4" required></textarea></label>
+          <button type="submit">Enviar solicitação</button>
+        </form>
+      </div>
+    </section>
   </main>
 
+  <footer class="footer">
+    <a class="brand" href="#inicio"><img src="logo.png" alt=""><span><strong>Conselho Master</strong><small>Portal institucional</small></span></a>
+    <p>© 2026 Conselho Master. Conteúdo institucional.</p>
+  </footer>
   <button class="back-to-top" aria-label="Voltar ao topo">↑</button>
   <div class="toast" role="status" aria-live="polite"></div>
 </body>

@@ -1,46 +1,18 @@
 (function () {
   "use strict";
-
   const root = document.documentElement;
   const progress = document.getElementById("progress");
   const backToTop = document.querySelector(".back-to-top");
   const toast = document.querySelector(".toast");
   const music = document.getElementById("bg-music");
   const musicButton = document.getElementById("btn-music");
-  const tocLinks = [...document.querySelectorAll(".toc a")];
-  const sections = [...document.querySelectorAll(".document h2[id], .conselheiros[id]")];
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
   const revealItems = [...document.querySelectorAll("[data-reveal]")];
   const hero = document.querySelector(".hero");
   const heroSeal = document.querySelector(".hero-seal img");
   let scale = 1;
   let toastTimer;
-
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      });
-    }, { threshold: .14, rootMargin: "0px 0px -8% 0px" });
-    revealItems.forEach(item => revealObserver.observe(item));
-  } else {
-    revealItems.forEach(item => item.classList.add("is-visible"));
-  }
-
-  if (hero && heroSeal && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    hero.addEventListener("pointermove", event => {
-      const rect = hero.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      heroSeal.style.setProperty("--seal-x", (x * 12).toFixed(2) + "px");
-      heroSeal.style.setProperty("--seal-y", (y * 10).toFixed(2) + "px");
-    });
-    hero.addEventListener("pointerleave", () => {
-      heroSeal.style.setProperty("--seal-x", "0px");
-      heroSeal.style.setProperty("--seal-y", "0px");
-    });
-  }
 
   try {
     const savedScale = Number(localStorage.getItem("carta:font-scale"));
@@ -66,48 +38,49 @@
     try { localStorage.setItem("carta:font-scale", scale); } catch (_) {}
   }
 
-  function updateScrollState() {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = max > 0 ? (window.scrollY / max * 100) + "%" : "0%";
-    backToTop.classList.toggle("visible", window.scrollY > 500);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -8%" });
+    revealItems.forEach(item => observer.observe(item));
+  } else {
+    revealItems.forEach(item => item.classList.add("is-visible"));
+  }
 
-    let current = sections[0];
-    sections.forEach(section => {
-      if (section.getBoundingClientRect().top <= window.innerHeight * .35) current = section;
+  if (hero && heroSeal && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    hero.addEventListener("pointermove", event => {
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      heroSeal.style.setProperty("--seal-x", (x * 12).toFixed(2) + "px");
+      heroSeal.style.setProperty("--seal-y", (y * 10).toFixed(2) + "px");
     });
-    tocLinks.forEach(link => {
-      link.classList.toggle("active", current && link.getAttribute("href") === "#" + current.id);
+    hero.addEventListener("pointerleave", () => {
+      heroSeal.style.setProperty("--seal-x", "0px");
+      heroSeal.style.setProperty("--seal-y", "0px");
     });
   }
 
-  document.querySelectorAll(".tool-btn").forEach(button => {
+  document.querySelectorAll(".tool-btn[data-action]").forEach(button => {
     button.addEventListener("click", () => {
       switch (button.dataset.action) {
         case "theme":
           setTheme(root.dataset.theme === "dark" ? "light" : "dark");
           showToast(root.dataset.theme === "dark" ? "Tema escuro" : "Tema claro");
           break;
-        case "font-up":
-          setScale(scale + .1);
-          showToast("Texto ampliado");
-          break;
-        case "font-down":
-          setScale(scale - .1);
-          showToast("Texto reduzido");
-          break;
-        case "print":
-          window.print();
-          break;
+        case "font-up": setScale(scale + .1); showToast("Texto ampliado"); break;
+        case "font-down": setScale(scale - .1); showToast("Texto reduzido"); break;
       }
     });
   });
 
   musicButton.addEventListener("click", () => {
     if (music.paused) {
-      music.play().then(() => {
-        musicButton.textContent = "Ⅱ";
-        showToast("Música ativada");
-      }).catch(() => showToast("Não foi possível reproduzir o áudio"));
+      music.play().then(() => { musicButton.textContent = "Ⅱ"; showToast("Música ativada"); }).catch(() => showToast("Não foi possível reproduzir o áudio"));
     } else {
       music.pause();
       musicButton.textContent = "♪";
@@ -115,18 +88,32 @@
     }
   });
 
-  backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-  window.addEventListener("scroll", updateScrollState, { passive: true });
-  window.addEventListener("resize", updateScrollState);
+  menuToggle.addEventListener("click", () => {
+    const open = mobileNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+  });
+  mobileNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    mobileNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }));
 
-  document.addEventListener("keydown", event => {
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
-    if (["INPUT", "TEXTAREA"].includes(event.target.tagName) || event.target.isContentEditable) return;
-    if (event.key.toLowerCase() === "t") setTheme(root.dataset.theme === "dark" ? "light" : "dark");
-    if (event.key === "+" || event.key === "=") setScale(scale + .1);
-    if (event.key === "-") setScale(scale - .1);
-    if (event.key.toLowerCase() === "p") window.print();
+  document.querySelector("form").addEventListener("submit", event => {
+    event.preventDefault();
+    showToast("Solicitação preparada — configure um endpoint de envio.");
   });
 
-  updateScrollState();
+  function updateScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = max > 0 ? (window.scrollY / max * 100) + "%" : "0%";
+    backToTop.classList.toggle("visible", window.scrollY > 500);
+
+    const sections = [...document.querySelectorAll("main section[id]")];
+    let current = "";
+    sections.forEach(section => { if (section.getBoundingClientRect().top <= 140) current = section.id; });
+    document.querySelectorAll(".main-nav a").forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + current));
+  }
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  window.addEventListener("resize", updateScroll);
+  backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  updateScroll();
 })();
